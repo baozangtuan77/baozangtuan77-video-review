@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="逐帧审片台">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="data:,">
+<title>视频逐帧审片台</title>
+<link rel="stylesheet" href="/assets/app.css?v=2">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="topbar">
+    <div class="tb-left">
+      <button id="open-films-btn" class="icon-btn" data-act="open-films" title="切换项目" aria-label="展开项目列表">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+      </button>
+      <button id="film-title-btn" class="film-trigger" data-act="open-films" title="点击切换项目">
+        <span id="tb-film-title" class="film-trigger-name">视频逐帧审片台</span>
+      </button>
+      <button id="ver-trigger-btn" class="ver-trigger" data-act="toggle-ver-pop" aria-haspopup="menu" aria-expanded="false">
+        <span id="tb-ver-name">暂无样片</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+
+    <div class="tb-right">
+      <div id="agent-status-pill" class="agent-pill offline" role="status" aria-live="polite" title="未检测到 AI 对话框监听；提交后仍会落盘 .review/latest-handoff.md">
+        <span class="agent-dot" aria-hidden="true"></span>
+        <span id="agent-status-full" class="agent-text-full">离线落盘 · 提交生成返修单</span>
+        <span id="agent-status-short" class="agent-text-short">离线模式</span>
+      </div>
+      <button id="safezone-btn" class="tool-btn hide-sm" data-act="cycle-safezone" title="切换画幅安全区标尺 (G)：9:16 竖屏 / 16:9 横屏 / 关闭" aria-label="切换安全区标尺">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2"/></svg>
+        <span id="safezone-tag" class="tool-tag mono hidden">9:16</span>
+      </button>
+      <button id="compare-btn" class="icon-btn hide-sm" data-act="toggle-compare" title="同帧双屏对照 (C)" aria-label="切换双屏对照">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" data-act="toggle-theme" title="切换深浅色主题" aria-label="切换深浅色主题">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button id="help-btn" class="icon-btn" data-act="open-help" title="快捷键与协作说明 (?)" aria-label="帮助与快捷键">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.6"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+      <button id="more-btn" class="icon-btn" data-act="toggle-more-pop" title="脚本、历史记录与更多工具" aria-label="更多菜单" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="onboard-bar" class="onboard-bar hidden" role="region" aria-label="新手快速引导">
+    <div class="onboard-steps">
+      <span class="onboard-step">① 点击视频画面直接暂停落钉（←/→ 单帧，G 切安全区）</span>
+      <span class="onboard-sep" aria-hidden="true">·</span>
+      <span class="onboard-step">② 区分单点 / 全片通病 / 全局规则</span>
+      <span class="onboard-sep" aria-hidden="true">·</span>
+      <span class="onboard-step">③ 点「提交返修」自动回流 AI 对话框，新版导出后按 C 双屏核销</span>
+    </div>
+    <button id="onboard-dismiss-btn" class="onboard-dismiss" data-act="dismiss-onboard">知道了</button>
+  </div>
+
+  <div class="workspace">
+    <main id="view-review" class="review-layout" aria-label="逐帧审片工作室">
+      <section class="stage-pane" aria-label="视频播放舞台">
+        <div id="stage-notice" class="stage-notice" role="status">
+          <span id="stage-notice-text">正在回看历史版本</span>
+          <button class="stage-notice-link" data-act="back-latest">切回最新版</button>
+        </div>
+
+        <div id="stage-center" class="stage-center">
+          <div id="primary-shell" class="video-shell" title="点击画面任意位置暂停并落钉">
+            <span id="primary-badge" class="compare-badge hidden">当前版</span>
+            <video id="main-video" preload="metadata" playsinline></video>
+            <div id="video-empty" class="video-empty hidden">
+              <div class="video-empty-title">暂无可播放样片</div>
+              <div id="video-empty-sub" class="video-empty-sub">将 .mp4 / .mov 视频放入当前项目目录后，点击右上角刷新即可审片</div>
+            </div>
+            <div id="safe-overlay" class="safe-overlay" aria-hidden="true"></div>
+            <div id="pin-layer" class="pin-layer"></div>
+          </div>
+
+          <div id="compare-shell" class="video-shell secondary hidden">
+            <span id="compare-badge" class="compare-badge">上一版对照</span>
+            <video id="compare-video" preload="metadata" playsinline muted></video>
+          </div>
+        </div>
+
+        <div class="player-bar">
+          <div id="timeline-wrap" class="timeline-wrap">
+            <div id="timeline-tip" class="timeline-tip mono">00:00</div>
+            <div class="timeline-rail">
+              <div id="timeline-fill" class="timeline-fill"></div>
+              <div id="timeline-knob" class="timeline-knob"></div>
+            </div>
+            <div id="timeline-dots" class="timeline-dots"></div>
+            <div id="cluster-pop" class="cluster-pop" role="menu"></div>
+          </div>
+
+          <div class="controls-row">
+            <div class="ctrl-left">
+              <button id="step-prev" class="step-icon" data-act="step-frame" data-delta="-1" title="上一帧 (←)" aria-label="退一帧">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="5" x2="6" y2="19"/><polygon points="18 5 9 12 18 19 18 5" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button id="play-btn" class="play-circle" data-act="toggle-play" title="播放或暂停 (Space)" aria-label="播放或暂停">
+                <svg id="play-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </button>
+              <button id="step-next" class="step-icon" data-act="step-frame" data-delta="1" title="下一帧 (→)" aria-label="进一帧">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="5" x2="18" y2="19"/><polygon points="6 5 15 12 6 19 6 5" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <span id="time-text" class="time-text mono">00:00 <span class="dim">/ 00:00</span></span>
+            </div>
+            <div class="ctrl-right">
+              <span id="res-badge" class="res-badge mono hidden"></span>
+              <button id="hd-btn" class="rate-btn hidden" data-act="toggle-hd" title="在 540p 轻量代理与原画母片之间切换">轻量</button>
+              <button id="rate-btn" class="rate-btn mono" data-act="cycle-rate" title="切换播放倍速">1.0x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-pane" aria-label="审片批注与核销">
+        <div class="side-head">
+          <div class="side-tabs" role="tablist">
+            <button class="side-tab active" data-act="set-side-tab" data-tab="comments" role="tab" aria-selected="true">批注</button>
+            <button class="side-tab" data-act="set-side-tab" data-tab="shots" role="tab" aria-selected="false">口播</button>
+            <button class="side-tab" data-act="set-side-tab" data-tab="verify" role="tab" aria-selected="false">核销</button>
+          </div>
+          <button id="filter-toggle" class="icon-btn" data-act="toggle-filter" title="按归属范围筛选" aria-label="筛选批注范围" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="3 5 21 5 14 13 14 19 10 21 10 13 3 5"/></svg>
+          </button>
+        </div>
+
+        <div id="filter-strip" class="filter-strip"></div>
+        <div id="feed-scroll" class="feed-scroll">__NOSCRIPT_PREVIEW__</div>
+
+        <div id="comment-composer-wrap" class="composer-wrap">
+          <div class="composer-box">
+            <div id="composer-pin-row" class="composer-pin-row">
+              <span id="composer-pin-text" class="mono">已定格在 00:00 画面位置</span>
+              <button class="quiet-action" data-act="clear-pin">取消落点</button>
+            </div>
+            <textarea id="composer-input" name="comment" class="composer-input" rows="2" placeholder="点击画面定格，直接写下修改意见..."></textarea>
+            <div class="composer-tools">
+              <div class="scope-inline" role="radiogroup" aria-label="归属范围">
+                <button class="scope-choice active" data-act="set-scope" data-scope="point" role="radio" aria-checked="true"><i class="scope-dot point"></i>单点</button>
+                <button class="scope-choice" data-act="set-scope" data-scope="film_wide" role="radio" aria-checked="false"><i class="scope-dot film_wide"></i>全片通病</button>
+                <button class="scope-choice" data-act="set-scope" data-scope="global_rule" role="radio" aria-checked="false"><i class="scope-dot global_rule"></i>全局规则</button>
+              </div>
+              <div class="composer-right-tools">
+                <button id="composer-cat-btn" class="ui-select-trigger mini" data-act="open-select" data-select="composer-cat" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="composer-cat-label">花字字幕</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button id="send-btn" class="send-btn" data-act="add-comment" title="加入本轮修改清单 (⌘↵)">记入</button>
+              </div>
+            </div>
+            <div id="global-target-row" class="global-target-row hidden">
+              <input id="global-target-input" name="global-target" class="global-target-input mono" type="text" placeholder="沉淀目标（如 editing-rules.md#字幕安全区）" aria-label="全局规则写入目标">
+            </div>
+          </div>
+
+          <div class="deliver-bar">
+            <button id="approve-btn" class="btn btn-ghost btn-sm" data-act="approve-version">确认定稿</button>
+            <button id="submit-btn" class="btn btn-primary btn-sm" data-act="submit-review">提交返修</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<!-- 顶层浮层 Portal -->
+<div id="ver-pop" class="popover" role="menu"></div>
+<div id="more-pop" class="popover" role="menu"></div>
+<div id="select-pop" class="popover select-pop" role="listbox"></div>
+
+<div id="backdrop" class="backdrop" data-act="close-drawers"></div>
+
+<aside id="film-drawer" class="drawer left" role="dialog" aria-modal="true" aria-labelledby="film-drawer-title" inert>
+  <div class="drawer-head">
+    <h2 id="film-drawer-title">切换项目</h2>
+    <div class="drawer-head-actions">
+      <button id="refresh-btn" class="icon-btn" data-act="refresh-all" title="重新扫描本地项目目录" aria-label="重新扫描">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button class="icon-btn" data-act="close-drawers" aria-label="关闭项目列表">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="film-drawer-tools">
+    <input id="film-search" name="film-search" class="quiet-input full" type="search" placeholder="搜索项目名称..." aria-label="搜索项目">
+    <div class="film-stage-row" role="group" aria-label="按状态筛选">
+      <button class="stage-filter-btn active" data-act="set-film-filter" data-stage="">全部</button>
+      <button class="stage-filter-btn" data-act="set-film-filter" data-stage="pending">待审/返修</button>
+      <button class="stage-filter-btn" data-act="set-film-filter" data-stage="approved">已定稿</button>
+    </div>
+  </div>
+  <div id="film-drawer-body" class="drawer-body"></div>
+</aside>
+
+<aside id="detail-drawer" class="drawer right" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title" inert>
+  <div class="drawer-head">
+    <h2 id="detail-drawer-title">详情</h2>
+    <button class="icon-btn" data-act="close-drawers" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="detail-drawer-body" class="drawer-body"></div>
+  <div id="detail-drawer-foot" class="drawer-foot hidden"></div>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>window.__BOOTSTRAP__ = __BOOTSTRAP_JSON__;</script>
+<script src="/assets/app.js?v=2"></script>
+</body>
+</html>

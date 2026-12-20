@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+._*
+config.json
+.review/
+.review_proxies/
+*.review540p.mp4
+.venv/
+venv/
+dist/
+build/
+*.egg-info/

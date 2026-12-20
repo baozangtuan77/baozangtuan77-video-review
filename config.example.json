@@ -1,0 +1,11 @@
+{
+  "root_dir": "./examples",
+  "host": "127.0.0.1",
+  "port": 18741,
+  "default_aspect": "9:16",
+  "default_fps": 30,
+  "proxy_short_side": 540,
+  "proxy_max_keep": 3,
+  "proxy_threshold_mb": 14,
+  "on_submit_cmd": ""
+}
