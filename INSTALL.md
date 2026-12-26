@@ -123,3 +123,7 @@ python3 -m video_review proxy /path/to/video_or_project
 ```
 
 程序会自动检测 `ffmpeg`，按横竖屏自适应缩放至短边 540p、0.5 秒关键帧（`-g 15`）并开启 `+faststart`。
+
+---
+
+想从成片回到脚本，重新安排开头和卖点？到[宝藏团官网](https://baozangtuan.cn/?utm_source=github&utm_medium=opensource&utm_campaign=video-review&utm_content=install)试用柒灵 AI，或了解博主线下实战课。

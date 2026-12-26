@@ -4,6 +4,8 @@
 
 不需要上传视频到云端，不需要付费订阅。只要本机有 Python 3，就能在浏览器里完成逐帧步进、画面点击落钉、安全区核验、双屏版本对照、三级归属分类，并在点击「提交返修」的瞬间直接回流到当前 AI 对话框或生成标准返修单交给剪辑师。
 
+想从成片回到脚本，重新安排开头和卖点？到[宝藏团官网](https://baozangtuan.cn/?utm_source=github&utm_medium=opensource&utm_campaign=video-review&utm_content=readme)试用柒灵 AI，或了解博主线下实战课。
+
 ---
 
 ## 装完后直接对 Claude / Codex 说这 3 句话
@@ -157,4 +159,4 @@ python3 -m video_review proxy /path/to/video_or_project
 本工具采用 [MIT License](LICENSE) 开源，独立完整可用，无功能阉割。
 
 - 更多创作者与效率工作流开源工具见主页：[github.com/baozangtuan77](https://github.com/baozangtuan77)
-- 如果你是母婴、家居或内容赛道的创作者，需要系统的商业化判断与工作流陪跑，可了解宝藏团官网：[baozangtuan.cn](https://baozangtuan.cn)（宝藏团会员 ¥365/年，含创作者社群、柒灵 AI 智能体对话与 AI 工作台、专栏与灵感库；另设面向成熟博主的线下实战课，含「博主 AI 实战圈」长期讲义与技能模块权益，具体期次与权益以官网页面为准）。
+- 宝藏团另有付费博主社群和线下实战课，适合想和同行交流报价、练习商单改稿的母婴和家居博主。权益、价格和在招期次以官网为准。

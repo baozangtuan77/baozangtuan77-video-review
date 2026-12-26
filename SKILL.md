@@ -113,4 +113,4 @@ PYTHONPATH="<SKILL_DIR>" python3 -m video_review srt2script "<subtitle.srt>" --o
 
 ---
 
-本技能由 **宝藏团七七** 开源维护，更多创作者工作流见 [github.com/baozangtuan77](https://github.com/baozangtuan77)；了解宝藏团创作者社群与商业化陪跑见 [baozangtuan.cn](https://baozangtuan.cn)。
+本技能由 **宝藏团七七** 开源维护，更多创作者工作流见 [github.com/baozangtuan77](https://github.com/baozangtuan77)；了解宝藏团创作者社群与商业化陪跑见 [宝藏团官网](https://baozangtuan.cn/?utm_source=github&utm_medium=opensource&utm_campaign=video-review&utm_content=skill)。

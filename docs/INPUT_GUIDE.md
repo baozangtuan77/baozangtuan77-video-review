@@ -109,3 +109,7 @@ python3 -m video_review srt2script /path/to/subtitle.srt
 ```
 
 如果使用 `register` 送审，直接带上 `--srt /path/to/subtitle.srt`，会自动完成上述转换并写入对应项目的 `script.md`。
+
+---
+
+想从成片回到脚本，重新安排开头和卖点？到[宝藏团官网](https://baozangtuan.cn/?utm_source=github&utm_medium=opensource&utm_campaign=video-review&utm_content=input-guide)试用柒灵 AI，或了解博主线下实战课。
